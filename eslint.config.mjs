@@ -1,7 +1,7 @@
 import js from '@eslint/js'
 import globals from 'globals'
 import json from '@eslint/json'
-import { defineConfig } from 'eslint/config'
+import { defineConfig, globalIgnores } from 'eslint/config'
 import neostandard, { resolveIgnoresFromGitignore } from 'neostandard'
 
 const commaDangle = [
@@ -21,11 +21,13 @@ const jsonConfig = {
 }
 
 export default defineConfig([
+  globalIgnores([
+    ...resolveIgnoresFromGitignore(),
+    'syntaxes/',
+  ]),
+
   ...neostandard({
     noJsx: true,
-    ignores: [
-      ...resolveIgnoresFromGitignore(),
-    ],
   }),
 
   {
