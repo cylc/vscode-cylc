@@ -23,7 +23,7 @@ jobs:
         run: pip install cylc-flow
 
       - name: Configure git
-        uses: cylc/release-actions/configure-git@v1
+        uses: cylc/release-actions/configure-git@v2
 
       - name: Checkout PR branch
         # Automatically checks out remote branch if it exists
@@ -50,7 +50,7 @@ jobs:
 
       - name: Create pull request
         if: steps.diff.outcome == 'success'
-        uses: cylc/release-actions/create-pr@v1
+        uses: cylc/release-actions/create-pr@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
