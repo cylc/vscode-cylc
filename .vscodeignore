@@ -4,9 +4,11 @@
 .gitignore
 .gitmodules
 node_modules/
+eslint.config.*
 
-vsc-extension-quickstart.md
 owners.md
 
 syntaxes/**
 !syntaxes/cylc.tmLanguage.json
+
+bin/
